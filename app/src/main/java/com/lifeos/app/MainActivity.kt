@@ -54,6 +54,13 @@ class MainActivity : Activity() {
         @JavascriptInterface fun stopStepTracking() { context.stopService(Intent(context, StepTrackingService::class.java)) }
     }
 
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 13 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            ContextCompat.startForegroundService(this, Intent(this, StepTrackingService::class.java))
+        }
+    }
+
     override fun onDestroy() {
         try { unregisterReceiver(stepsReceiver) } catch (_: Exception) {}
         super.onDestroy()
