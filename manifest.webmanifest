@@ -1,0 +1,10 @@
+{
+  "name": "LIFE OS",
+  "short_name": "LIFE OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#f7f8fa",
+  "description": "Your personal routine, learning and wellbeing companion.",
+  "icons": []
+}
