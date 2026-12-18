@@ -93,12 +93,14 @@ let motionOn=false,lastStepAt=0,stepBaseline=0,stepTotal=Number(localStorage.get
 function showSteps(){const el=$("stepCount");if(el)el.textContent=stepTotal+" estimated steps"}
 showSteps();
 if($("startSteps"))$("startSteps").onclick=async()=>{
+ if(window.LifeOSAndroid&&window.LifeOSAndroid.startStepTracking){window.LifeOSAndroid.startStepTracking();$("stepStatus").textContent="Requesting Android activity permission and starting background step tracking…";return}
  if(!window.DeviceMotionEvent){$("stepStatus").textContent="This browser does not expose a motion sensor.";return}
  try{if(typeof DeviceMotionEvent.requestPermission==="function"){const p=await DeviceMotionEvent.requestPermission();if(p!=="granted")throw new Error("Motion permission was not granted.")}}
  catch(e){$("stepStatus").textContent=e.message||"Could not access motion sensor.";return}
  if(motionOn)return;motionOn=true;$("stepStatus").textContent="Estimating steps while LIFE OS remains open. Keep your phone with you.";
  window.addEventListener("devicemotion",stepMotion);
 };
+window.lifeOSNativeSteps=(count)=>{stepTotal=Number(count)||0;localStorage.setItem("lifeos_steps_"+new Date().toDateString(),String(stepTotal));showSteps();if($("stepStatus"))$("stepStatus").textContent="Android step sensor is tracking in the background."};
 function stepMotion(e){
  const a=e.accelerationIncludingGravity;if(!a)return;
  const mag=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);
